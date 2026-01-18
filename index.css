@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-cyber-black: #050505;
+  --color-neon-gold: color(display-p3 var(--neon-secondary-rgb) / 1);
+  /* Fallback/Setup might need adjustment, sticking to simple rgb for now */
+  --color-neon-gold: rgb(var(--neon-secondary-rgb));
+  --color-neon-cyan: rgb(var(--neon-accent-rgb));
+
+  /* Fonts */
+  --font-cairo: "Cairo", sans-serif;
+  --font-kufi: "Reem Kufi", sans-serif;
+  --font-amiri: 'Amiri', 'Kufam', serif;
+  --font-kufam: 'Kufam', sans-serif;
+  --font-aref: 'Aref Ruqaa', serif;
+  --font-rakkas: 'Rakkas', serif;
+  --font-elmessiri: 'El Messiri', sans-serif;
+  --font-katibeh: 'Katibeh', serif;
+
+  /* Box Shadows - Tailwind v4 uses --shadow-* */
+  --shadow-neon-gold: 0 0 10px rgb(var(--neon-secondary-rgb)), 0 0 20px rgb(var(--neon-secondary-rgb)), 0 0 40px rgb(var(--neon-secondary-rgb));
+  --shadow-neon-cyan: 0 0 10px rgb(var(--neon-accent-rgb)), 0 0 20px rgb(var(--neon-accent-rgb));
+
+  /* Animations */
+  --animate-neon-flicker: neon-flicker 3s infinite alternate;
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  --animate-radiance: radiance 3s ease-in-out infinite;
+  --animate-nebula: nebula 20s infinite ease-in-out;
+  --animate-float-up: float-up 8s linear infinite;
+  --animate-sway: sway 3s ease-in-out infinite alternate;
+  --animate-burst: burst 1s ease-out forwards;
+
+  /* Keyframes */
+  @keyframes radiance {
+
+    0%,
+    100% {
+      filter: brightness(1) drop-shadow(0 0 5px rgb(var(--neon-secondary-rgb)));
+    }
+
+    50% {
+      filter: brightness(1.3) drop-shadow(0 0 15px rgb(var(--neon-secondary-rgb)));
+    }
+  }
+
+  @keyframes neon-flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+      opacity: 1;
+      filter: brightness(1);
+      text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 20px rgb(var(--neon-secondary-rgb)), 0 0 35px rgb(var(--neon-secondary-rgb)), 0 0 40px rgb(var(--neon-secondary-rgb));
+    }
+
+    20%,
+    24%,
+    55% {
+      opacity: 0.8;
+      filter: brightness(0.9);
+      text-shadow: none;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+
+    100% {
+      transform: translateX(250%) skewX(-20deg);
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+
+    50% {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+  }
+
+  @keyframes nebula {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.95);
+    }
+  }
+
+  @keyframes float-up {
+    0% {
+      transform: translateY(110vh) rotate(0deg);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(-20vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes burst {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    50% {
+      transform: scale(1.5);
+      opacity: 0.5;
+    }
+
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sway {
+    0% {
+      transform: translateX(-10px);
+    }
+
+    100% {
+      transform: translateX(10px);
+    }
+  }
+}
+
+/* Custom Utilities for Opacity implementation since v4 colors above are simplified */
+.bg-neon-gold\/5 {
+  background-color: rgb(var(--neon-secondary-rgb) / 0.05);
+}
+
+.bg-neon-gold\/10 {
+  background-color: rgb(var(--neon-secondary-rgb) / 0.1);
+}
+
+.orb-gradient {
+  background: radial-gradient(circle at 30% 30%, rgb(var(--neon-secondary-rgb) / 0.9), rgb(var(--neon-secondary-rgb) / 0.3));
+  box-shadow: 0 0 20px rgb(var(--neon-secondary-rgb) / 0.6), inset 0 0 10px rgb(var(--neon-secondary-rgb) / 0.8);
+}
+
+.text-shadow-ramadan {
+  text-shadow: none;
+}
+
+.text-shadow-mubarak {
+  text-shadow: none;
+}
+
+.nebula-opacity {
+  opacity: var(--bg-intensity);
+}
+
+.font-kufam {
+  font-family: var(--font-kufam);
+}
+
+.font-aref {
+  font-family: var(--font-aref);
+}
+
+.font-rakkas {
+  font-family: var(--font-rakkas);
+}
+
+.font-elmessiri {
+  font-family: var(--font-elmessiri);
+}
+
+.font-katibeh {
+  font-family: var(--font-katibeh);
+}
+
+/* Theme Variables - Default Dark */
+:root {
+  --neon-accent-rgb: 0 255 213;
+  --neon-secondary-rgb: 255 215 0;
+  --bg-intensity: 0.8;
+
+  /* Dynamic Theme Variables */
+  --bg-app: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  /* gray-400 */
+  --bg-card: rgba(0, 0, 0, 0.4);
+  --bg-panel: #0a0a0a;
+  --bg-overlay: rgba(0, 0, 0, 0.8);
+  --border-color: rgba(55, 65, 81, 0.5);
+  /* gray-700/50 */
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Utilities for dynamic theme usage */
+.bg-app-theme {
+  background-color: var(--bg-app);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.bg-theme-card {
+  background-color: var(--bg-card);
+}
+
+.bg-theme-panel {
+  background-color: var(--bg-panel);
+}
+
+.bg-theme-overlay {
+  background-color: var(--bg-overlay);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--neon-accent-rgb));
+  border-radius: 4px;
+}
+
+/* Firefox Scrollbar Support */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--neon-accent-rgb)) var(--bg-app);
+}
